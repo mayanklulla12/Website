@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ember & Oak — Fine Dining</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:#0a0704;color:#f5ede0;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:99;padding:1.5rem 4rem;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,rgba(10,7,4,0.95),transparent);}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.5rem;color:#d4a853;letter-spacing:0.05em;}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{color:rgba(245,237,224,0.6);text-decoration:none;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s;}
+.nav-links a:hover{color:#d4a853;}
+.nav-reserve{background:transparent;border:1px solid #d4a853;color:#d4a853;padding:0.6rem 1.5rem;font-family:'DM Sans',sans-serif;font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;}
+.nav-reserve:hover{background:#d4a853;color:#0a0704;}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#1a0e05 0%,#0d0805 40%,#1a1005 100%);}
+.hero-pattern{position:absolute;inset:0;opacity:0.04;background-image:repeating-linear-gradient(45deg,#d4a853 0,#d4a853 1px,transparent 0,transparent 50%);background-size:20px 20px;}
+.hero-glow{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(212,168,83,0.12),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);}
+.hero-content{position:relative;z-index:1;max-width:800px;padding:2rem;}
+.hero-subtitle{font-size:0.75rem;letter-spacing:0.3em;text-transform:uppercase;color:#d4a853;margin-bottom:1.5rem;opacity:0.9;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(3.5rem,8vw,7rem);font-weight:700;line-height:1;margin-bottom:1.5rem;color:#f5ede0;}
+.hero h1 em{font-style:italic;color:#d4a853;}
+.hero-divider{display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:1.5rem;}
+.hero-divider span{width:60px;height:1px;background:rgba(212,168,83,0.4);}
+.hero-divider i{color:#d4a853;font-size:0.8rem;}
+.hero p{font-size:1rem;color:rgba(245,237,224,0.55);line-height:1.8;max-width:480px;margin:0 auto 2.5rem;}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn-gold{background:#d4a853;color:#0a0704;border:none;padding:1rem 2.5rem;font-family:'DM Sans',sans-serif;font-weight:500;font-size:0.85rem;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;}
+.btn-gold:hover{background:#c49540;transform:translateY(-2px);}
+.btn-outline{background:transparent;color:#f5ede0;border:1px solid rgba(245,237,224,0.2);padding:1rem 2.5rem;font-family:'DM Sans',sans-serif;font-weight:400;font-size:0.85rem;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;}
+.btn-outline:hover{border-color:#d4a853;color:#d4a853;}
+.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.5rem;color:rgba(245,237,224,0.3);font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;}
+.scroll-line{width:1px;height:40px;background:linear-gradient(180deg,#d4a853,transparent);animation:scrollAnim 2s ease infinite;}
+@keyframes scrollAnim{0%{opacity:0;transform:scaleY(0);transform-origin:top}50%{opacity:1}100%{opacity:0;transform:scaleY(1);transform-origin:top}}
+
+/* ABOUT */
+.about{padding:7rem 4rem;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;background:#0d0907;}
+.about-label{font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:#d4a853;margin-bottom:1rem;}
+.about h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);line-height:1.2;margin-bottom:1.5rem;}
+.about h2 em{font-style:italic;color:#d4a853;}
+.about p{color:rgba(245,237,224,0.55);line-height:1.9;font-size:0.95rem;margin-bottom:1.5rem;}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem;}
+.stat-box{border-left:1px solid rgba(212,168,83,0.3);padding-left:1.2rem;}
+.stat-box .num{font-family:'Playfair Display',serif;font-size:2.2rem;color:#d4a853;}
+.stat-box .lbl{font-size:0.75rem;color:rgba(245,237,224,0.4);letter-spacing:0.1em;text-transform:uppercase;margin-top:0.2rem;}
+.about-visual{position:relative;}
+.about-img-frame{width:100%;aspect-ratio:4/5;background:linear-gradient(135deg,#1f1108,#2d1a0a);border:1px solid rgba(212,168,83,0.15);display:flex;align-items:center;justify-content:center;font-size:5rem;position:relative;overflow:hidden;}
+.about-img-frame::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 30%,rgba(212,168,83,0.08),transparent 60%);}
+.about-badge{position:absolute;bottom:-1.5rem;right:-1.5rem;width:100px;height:100px;background:#d4a853;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.about-badge span:first-child{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:#0a0704;line-height:1;}
+.about-badge span:last-child{font-size:0.55rem;letter-spacing:0.15em;text-transform:uppercase;color:#0a0704;}
+
+/* MENU */
+.menu{padding:7rem 4rem;background:#0a0704;}
+.section-header{text-align:center;margin-bottom:4rem;}
+.section-header .label{font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:#d4a853;margin-bottom:1rem;}
+.section-header h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);}
+.section-header h2 em{font-style:italic;color:#d4a853;}
+.menu-tabs{display:flex;justify-content:center;gap:0;margin-bottom:3rem;border:1px solid rgba(212,168,83,0.2);}
+.menu-tab{padding:0.8rem 2rem;background:transparent;border:none;color:rgba(245,237,224,0.4);font-family:'DM Sans',sans-serif;font-size:0.8rem;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;border-right:1px solid rgba(212,168,83,0.2);}
+.menu-tab:last-child{border-right:none;}
+.menu-tab.active{background:rgba(212,168,83,0.1);color:#d4a853;}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(212,168,83,0.1);}
+.menu-item{background:#0a0704;padding:2rem;display:flex;gap:1.5rem;align-items:flex-start;transition:background 0.2s;}
+.menu-item:hover{background:#0f0b06;}
+.menu-item-icon{width:48px;height:48px;background:rgba(212,168,83,0.08);border:1px solid rgba(212,168,83,0.15);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.menu-item-info h4{font-family:'Playfair Display',serif;font-size:1rem;margin-bottom:0.4rem;}
+.menu-item-info p{color:rgba(245,237,224,0.4);font-size:0.8rem;line-height:1.6;}
+.menu-item-price{margin-left:auto;font-family:'Playfair Display',serif;color:#d4a853;font-size:1rem;flex-shrink:0;}
+
+/* AMBIANCE */
+.ambiance{padding:7rem 4rem;background:#0d0907;text-align:center;}
+.ambiance-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:4rem;}
+.amb-card{position:relative;overflow:hidden;}
+.amb-frame{aspect-ratio:3/4;background:linear-gradient(135deg,#1f1108,#2a1509);border:1px solid rgba(212,168,83,0.1);display:flex;align-items:center;justify-content:center;font-size:4rem;transition:transform 0.4s;}
+.amb-card:hover .amb-frame{transform:scale(1.02);}
+.amb-card:nth-child(2) .amb-frame{aspect-ratio:3/5;background:linear-gradient(135deg,#0d1a10,#0a2010);}
+.amb-card:nth-child(3) .amb-frame{background:linear-gradient(135deg,#1a1008,#2d1a0a);}
+.amb-label{margin-top:1rem;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(245,237,224,0.4);}
+
+/* RESERVATION */
+.reservation{padding:7rem 4rem;background:linear-gradient(135deg,#1a0e05,#0a0704);}
+.res-inner{max-width:700px;margin:0 auto;text-align:center;}
+.res-inner .label{font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;color:#d4a853;margin-bottom:1rem;}
+.res-inner h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,2.8rem);margin-bottom:0.8rem;}
+.res-inner p{color:rgba(245,237,224,0.45);font-size:0.9rem;margin-bottom:3rem;}
+.res-form{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.res-form input,.res-form select{background:rgba(255,255,255,0.04);border:1px solid rgba(212,168,83,0.2);padding:1rem 1.2rem;color:#f5ede0;font-family:'DM Sans',sans-serif;font-size:0.9rem;outline:none;transition:border-color 0.2s;width:100%;}
+.res-form input:focus,.res-form select:focus{border-color:#d4a853;}
+.res-form select option{background:#1a0e05;}
+.res-form .full{grid-column:1/-1;}
+.res-submit{width:100%;padding:1.1rem;background:#d4a853;border:none;color:#0a0704;font-family:'DM Sans',sans-serif;font-weight:500;font-size:0.85rem;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;margin-top:0.5rem;}
+.res-submit:hover{background:#c49540;}
+
+/* FOOTER */
+footer{background:#050302;padding:3rem 4rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(212,168,83,0.1);}
+.foot-logo{font-family:'Playfair Display',serif;font-size:1.3rem;color:#d4a853;}
+.foot-copy{color:rgba(245,237,224,0.2);font-size:0.78rem;letter-spacing:0.05em;}
+.foot-links{display:flex;gap:2rem;}
+.foot-links a{color:rgba(245,237,224,0.35);text-decoration:none;font-size:0.78rem;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s;}
+.foot-links a:hover{color:#d4a853;}
+
+@media(max-width:900px){
+  nav{padding:1.2rem 1.5rem;}
+  .nav-links{display:none;}
+  .about{grid-template-columns:1fr;padding:4rem 1.5rem;gap:3rem;}
+  .menu{padding:4rem 1.5rem;}
+  .menu-grid{grid-template-columns:1fr;}
+  .ambiance{padding:4rem 1.5rem;}
+  .ambiance-grid{grid-template-columns:1fr;}
+  .reservation{padding:4rem 1.5rem;}
+  .res-form{grid-template-columns:1fr;}
+  footer{flex-direction:column;gap:1.5rem;text-align:center;padding:2rem 1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Ember & Oak</div>
+  <ul class="nav-links">
+    <li><a href="#about">Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#ambiance">Ambiance</a></li>
+    <li><a href="#reservation">Reserve</a></li>
+  </ul>
+  <button class="nav-reserve">Reserve a Table</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-subtitle">Fine Dining Experience</div>
+    <h1>Where Fire<br>Meets <em>Flavor</em></h1>
+    <div class="hero-divider">
+      <span></span>
+      <i>✦</i>
+      <span></span>
+    </div>
+    <p>An intimate culinary journey through wood-fired cuisine, handcrafted cocktails, and an atmosphere that lingers long after the last bite.</p>
+    <div class="hero-btns">
+      <button class="btn-gold" onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">Reserve Your Table</button>
+      <button class="btn-outline" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">View Menu</button>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div>
+    <div class="about-label">Our Story</div>
+    <h2>Crafted with <em>Passion</em>,<br>Served with Soul</h2>
+    <p>Since 2018, Ember & Oak has been a sanctuary for those who believe dining is more than a meal — it's an experience. Our chefs source locally, cook instinctively, and plate artistically.</p>
+    <p>Every dish tells the story of the land it comes from — the smoky depth of oak-fired meats, the freshness of morning-picked herbs, the warmth of a kitchen run with love.</p>
+    <div class="about-stats">
+      <div class="stat-box"><div class="num">6+</div><div class="lbl">Years of Excellence</div></div>
+      <div class="stat-box"><div class="num">48</div><div class="lbl">Curated Dishes</div></div>
+      <div class="stat-box"><div class="num">12</div><div class="lbl">Expert Chefs</div></div>
+      <div class="stat-box"><div class="num">4.9</div><div class="lbl">Guest Rating</div></div>
+    </div>
+  </div>
+  <div class="about-visual">
+    <div class="about-img-frame" >
+        <img src="https://s.yimg.com/fz/api/res/1.2/xs.UA5gqEIEP5wevue2zGA--~C/YXBwaWQ9c3JjaGRkO2ZpPWZpbGw7aD00MTI7cHhvZmY9NTA7cHlvZmY9MTAwO3E9ODA7c3M9MTt3PTM4OA--/https://i.pinimg.com/736x/de/3d/94/de3d9419e12775423c7e8e1bf7927190.jpg" alt="image1" height="650">
+    </div>
+    <div class="about-badge"><span>★4.9</span><span>Rated</span></div>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="section-header">
+    <div class="label">Culinary Journey</div>
+    <h2>Our <em>Signature</em> Menu</h2>
+  </div>
+  <div class="menu-tabs">
+    <button class="menu-tab active" onclick="filterPortfolio('Starters',this)">Starters</button>
+    <button class="menu-tab">Mains</button>
+    <button class="menu-tab">Desserts</button>
+    <button class="menu-tab">Drinks</button>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-item">
+      <div class="menu-item-icon" data-cat="Starters">🥩</div>
+      <div class="menu-item-info">
+        <h4>Oak-Smoked Beef Tartare</h4>
+        <p>Cold-smoked tenderloin, quail egg, truffle aioli, toasted brioche</p>
+      </div>
+      <div class="menu-item-price">₹890</div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-icon">🦐</div>
+      <div class="menu-item-info">
+        <h4>Tiger Prawn Carpaccio</h4>
+        <p>Citrus cured tiger prawns, mango gel, micro herbs, chili oil</p>
+      </div>
+      <div class="menu-item-price">₹1,100</div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-icon">🥗</div>
+      <div class="menu-item-info">
+        <h4>Burrata Garden Salad</h4>
+        <p>Fresh burrata, heirloom tomatoes, basil oil, aged balsamic</p>
+      </div>
+      <div class="menu-item-price">₹750</div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-icon">🥗</div>
+      <div class="menu-item-info">
+        <h4>Cucumbur Salad</h4>
+        <p>Fresh Cucumbur, heirloom tomatoes, basil oil, aged balsamic</p>
+      </div>
+      <div class="menu-item-price">₹750</div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-icon">🥗</div>
+      <div class="menu-item-info">
+        <h4>Burrata Garden Salad</h4>
+        <p>Fresh burrata, heirloom tomatoes, basil oil, aged balsamic</p>
+      </div>
+      <div class="menu-item-price">₹750</div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-icon">🥗</div>
+      <div class="menu-item-info">
+        <h4>Chickpean Salad</h4>
+        <p>Chickpean, heirloom tomatoes, basil oil, aged balsamic</p>
+      </div>
+      <div class="menu-item-price">₹750</div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-icon">🥗</div>
+      <div class="menu-item-info">
+        <h4>Chicken Salad</h4>
+        <p>Fresh Chicken, heirloom tomatoes, basil oil, aged balsamic</p>
+      </div>
+      <div class="menu-item-price">₹750</div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-icon">🥗</div>
+      <div class="menu-item-info">
+        <h4>Paneer Garden Salad</h4>
+        <p>Fresh Paneer, heirloom tomatoes, basil oil, aged balsamic</p>
+      </div>
+      <div class="menu-item-price">₹750</div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-icon">🍄</div>
+      <div class="menu-item-info">
+        <h4>Wild Mushroom Velouté</h4>
+        <p>Porcini cream soup, truffle foam, crispy shallots, herb oil</p>
+      </div>
+      <div class="menu-item-price">₹680</div>
+    </div>
+  </div>
+</section>
+
+<section class="ambiance" id="ambiance">
+  <div class="section-header">
+    <div class="label">The Space</div>
+    <h2>An <em>Atmosphere</em> Like No Other</h2>
+  </div>
+  <div class="ambiance-grid">
+    <div class="amb-card">
+      <div class="amb-frame">
+        <img src="https://i.pinimg.com/originals/d3/85/bb/d385bbc2e43bf2d47d141c7f75f0c793.jpg" alt="dinning" height="700">
+      </div>
+      <div class="amb-label">Candlelit Dining</div>
+    </div>
+    <div class="amb-card">
+      <div class="amb-frame" style="aspect-ratio:3/5">
+        <img src="https://i.pinimg.com/originals/77/b3/5a/77b35a345db3dc382d143c9afcedb5d5.jpg" alt="bar" height="700">
+      </div>
+      <div class="amb-label">Wine Cellar Bar</div>
+    </div>
+    <div class="amb-card">
+      <div class="amb-frame">
+        <img src="https://i.pinimg.com/originals/53/e0/0f/53e00faa28e629d4faef0008e0d5b599.jpg" alt="gatden" height="700"> 
+      </div>
+      <div class="amb-label">Garden Terrace</div>
+    </div>
+  </div>
+</section>
+
+<section class="reservation" id="reservation">
+  <div class="res-inner">
+    <div class="label">Join Us</div>
+    <h2>Reserve Your Table</h2>
+    <p>Book your experience at Ember & Oak. We recommend reserving 2-3 days in advance for weekend dining.</p>
+    <div class="res-form">
+      <input type="text" placeholder="Your Name">
+      <input type="tel" placeholder="Phone Number">
+      <input type="email" placeholder="Email Address" class="full">
+      <input type="date">
+      <select><option>Select Time</option><option>7:00 PM</option><option>7:30 PM</option><option>8:00 PM</option><option>8:30 PM</option><option>9:00 PM</option></select>
+      <select class="full"><option>Guests</option><option>1 Guest</option><option>2 Guests</option><option>3-4 Guests</option><option>5-6 Guests</option><option>7+ Guests</option></select>
+      <button class="res-submit full">Confirm Reservation ✦</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo">Ember & Oak</div>
+  <div class="foot-copy">© 2025 Ember & Oak. All rights reserved.</div>
+  <div class="foot-links">
+    <a href="#">Instagram</a>
+    <a href="#">Zomato</a>
+    <a href="#">Contact</a>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.menu-tab').forEach(tab=>{
+  tab.addEventListener('click',function(){
+    document.querySelectorAll('.menu-tab').forEach(t=>t.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
